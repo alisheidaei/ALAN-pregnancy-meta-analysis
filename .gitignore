@@ -1,0 +1,23 @@
+# R
+.Rhistory
+.RData
+.Rdata
+.Ruserdata
+.Rproj.user/
+*.Rcheck/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Office lock and temp files
+~$*
+*.tmp
+
+# Full-text articles are copyrighted: never commit them
+papers/
+*.pdf
+!results/*.pdf

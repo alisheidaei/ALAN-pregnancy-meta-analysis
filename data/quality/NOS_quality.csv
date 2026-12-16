@@ -1,0 +1,16 @@
+study,dataset,design,NOS_tool,selection_max4,comparability_max2,outcome_or_exposure_max3,NOS_total_max9,key_concerns,used_in_pools,NOS_quality_AHRQ,OHAT_tier
+Liao 2024,Sichuan cohort,Prospective cohort,Cohort,4,2,3,9,"OGTT-confirmed GDM; adjusted for SES, PM2.5 and NDVI; 91% retained. Exposure scaling ('normalised') not stated",GDM,Good,Tier 1
+Zhang 2024,Hefei 3-hospital cohort,Prospective cohort,Cohort,4,2,3,9,"OGTT-based GDM; SES, urbanicity, NDVI adjusted; 92% retained. Some T2 exposure months may follow diagnosis",GDM,Good,Tier 1
+Sun 2024,CJ Friendship Hospital,Matched hospital case-control,Case-control,3,1,3,7,Single-hospital controls; no SES adjustment; excluded other pregnancy complications; T2 window overlaps 24-28 wk diagnosis,GDM,Good,Tier 2
+Chen 2025a,NPHCP (national),Retrospective cohort,Cohort,4,1,2,7,County-level exposure linkage (misclassification); no air-pollution/greenness adjustment; extent of missing outcomes unclear; PTB defined 28-<37 wk,PTB,Good,Tier 2
+Mu 2026,Ruian Birth Cohort,Prospective cohort,Cohort,4,2,2,8,Single county; 30% excluded (IPW used); small number of PTB cases; HR not OR,PTB,Good,Tier 1
+Sun 2023,CJ Friendship Hospital,Matched hospital case-control,Case-control,3,1,3,7,Single-hospital controls; no SES adjustment; excluded severe complications; exposure increment not stated (implausible OR per SD); PTB cut-off <=37 wk,PTB,Good,Tier 3
+Luo 2025,Guiyang hospital records,Retrospective cohort,Cohort,4,1,2,7,Adjusts for GDM and gestational hypertension (possible mediators); 44% of records retained; no air-pollution adjustment,Composite only,Good,Tier 2
+Zou 2025,China Birth Cohort Study,Cross-sectional within cohort,Cohort (adapted),3,2,2,7,Whole-pregnancy exposure may postdate hypothyroidism diagnosis (temporality); N inconsistent between abstract and text,Composite only,Good,Tier 2
+Liu 2025,Ma'anshan cohort,Cohort (retrospective analysis),Cohort,2,1,2,5,"Small (n=1,047; 62 depression cases); self-reported screening scales, not diagnoses; no SES adjustment; baseline mood not excluded",Narrative,Fair,Tier 2
+Zhang 2023,Hefei 3-hospital cohort,Prospective cohort,Cohort,4,2,3,9,Adjusts for pregnancy complications and preterm birth (possible over-adjustment); key SGA/LBW estimates only in supplement,Narrative,Good,Tier 2
+Chen 2025b,NPHCP (national),Retrospective cohort,Cohort,4,1,1,6,Exposure trajectory 2009-2013 can extend past birth; SGA rate 0.36% implausible for <10th percentile; 27% of records analysed; county-level exposure,Narrative,Poor,Tier 3
+Miao 2026,Guangzhou hospital records,Retrospective cohort,Cohort,4,1,3,8,Adjusts for gestational age at birth (possible mediator); no air-pollution adjustment; TSH biomarker,Narrative,Good,Tier 2
+Tuohetasen 2025,GRCHD registry,Registry case-control,Case-control,3,2,2,7,Annual exposure cannot isolate organogenesis window; control non-participation; continuous unit unclear,Narrative,Good,Tier 2
+Jiang 2026 (ES&T),Shanghai Birth Cohort,Prospective birth cohort,Cohort,3,2,2,7,Analytic subset with metabolomic/genetic data (47% of recruited); adjusts for GWG (possible mediator),Narrative,Good,Tier 2
+Jiang 2026 (EHP),Shanghai Birth Cohort,Prospective birth cohort,Cohort,3,2,2,7,Genotyped subset of same cohort (overlaps Jiang ES&T); adjusts for GWG; ALAN estimate only in supplementary Excel table,Narrative,Good,Tier 2
