@@ -1,5 +1,6 @@
 # ALAN and "any maternal complication": EXPLORATORY cross-outcome pool
 # One estimate per independent dataset; different maternal outcomes pooled as log ORs.
+# Forest plots are drawn by R/forest_supplementary.R
 # Same model as run_meta.R: REML random effects, Hartung-Knapp CI, Wald CI for comparison.
 # Requires: metafor, readxl. Run from the repository root: Rscript R/run_maternal_composite.R
 suppressMessages({library(readxl); library(metafor)})
@@ -41,30 +42,23 @@ hl_li   <- within(hl, { yi[4] <- log(1.09); sei[4] <- (log(1.17)-log(1.02))/(2*q
 hl_anx  <- within(hl, { yi[3] <- ln(28); sei[3] <- se(28); outcome[3] <- "Anxiety sx (Q4 vs Q1)" })
 
 res <- list()
-fit <- function(d, label, plot = NULL, xlab) {
+fit <- function(d, label) {
   m  <- rma(yi = d$yi, sei = d$sei, method = "REML", test = "knha", slab = paste0(d$study, " - ", d$outcome))
   mz <- rma(yi = d$yi, sei = d$sei, method = "REML", test = "z")
   p  <- predict(m, transf = exp); pz <- predict(mz, transf = exp)
   res[[label]] <<- data.frame(analysis = label, k = m$k, OR_HK = p$pred, lo_HK = p$ci.lb, hi_HK = p$ci.ub,
     p_HK = m$pval, lo_Wald = pz$ci.lb, hi_Wald = pz$ci.ub, p_Wald = mz$pval, tau2 = m$tau2, I2 = m$I2,
     Q_p = m$QEp, PI_lo = p$pi.lb, PI_hi = p$pi.ub)
-  if (!is.null(plot)) {
-    png(file.path(out, plot), width = 2200, height = 300 + 220 * m$k, res = 220)
-    forest(m, atransf = exp, xlab = xlab, header = c("Study - outcome", "OR [95% CI]"),
-           mlab = sprintf("Pooled OR, random effects (REML, HK), I2 = %.0f%%", m$I2), refline = 0, cex = 0.85, showweights = TRUE)
-    dev.off()
-  }
 }
-x10 <- "OR per 10 nW/cm2/sr"; xsd <- "OR per 1 SD increase in ALAN"; xhl <- "OR, highest vs lowest ALAN category"
-fit(per10, "Composite primary: per 10 nW (Sun, Zhang, Luo, Zou)", "forest_maternal_composite_per10nW.png", x10)
-fit(subset(per10, study != "Luo 2025"), "Composite per 10 nW, clinical diagnoses only (drop GWG)", xlab = x10)
-fit(subset(per10, study != "Zou 2025"), "Composite per 10 nW, drop hypothyroidism (temporality)", xlab = x10)
-fit(perSD, "Composite per SD (Liao assumed z; Luo/Zou SD = IQR/1.349)", "forest_maternal_composite_perSD.png", xsd)
-fit(subset(perSD, study != "Liao 2024"), "Composite per SD without Liao", xlab = xsd)
-fit(hl, "Composite highest vs lowest (Liao, Sun, Liu depr., Zou)", "forest_maternal_composite_highlow.png", xhl)
-fit(hl_li, "Highest vs lowest, CBCS = Li 2026 HDP instead of Zou", xlab = xhl)
-fit(hl_anx, "Highest vs lowest, Liu anxiety instead of depression", xlab = xhl)
-fit(subset(hl, study != "Liu 2025"), "Highest vs lowest without Liu (screening symptoms)", xlab = xhl)
+fit(per10, "Composite primary: per 10 nW (Sun, Zhang, Luo, Zou)")
+fit(subset(per10, study != "Luo 2025"), "Composite per 10 nW, clinical diagnoses only (drop GWG)")
+fit(subset(per10, study != "Zou 2025"), "Composite per 10 nW, drop hypothyroidism (temporality)")
+fit(perSD, "Composite per SD (Liao assumed z; Luo/Zou SD = IQR/1.349)")
+fit(subset(perSD, study != "Liao 2024"), "Composite per SD without Liao")
+fit(hl, "Composite highest vs lowest (Liao, Sun, Liu depr., Zou)")
+fit(hl_li, "Highest vs lowest, CBCS = Li 2026 HDP instead of Zou")
+fit(hl_anx, "Highest vs lowest, Liu anxiety instead of depression")
+fit(subset(hl, study != "Liu 2025"), "Highest vs lowest without Liu (screening symptoms)")
 
 R <- do.call(rbind, res); rownames(R) <- NULL
 num <- sapply(R, is.numeric); R[num] <- lapply(R[num], function(x) signif(x, 4))

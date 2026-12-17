@@ -7,7 +7,8 @@ for (pkg in c("metafor", "readxl"))
 scripts <- c("R/convert_HR_to_OR.R",       # documents the HR -> OR conversion for Mu 2026
              "R/run_meta.R",               # GDM and preterm birth meta-analyses
              "R/run_maternal_composite.R", # exploratory composite maternal outcome
-             "R/forest_by_outcome.R",      # forest plots grouped by outcome
+             "R/forest_by_outcome.R",      # forest plots grouped by outcome (Figures 2 and 3)
+             "R/forest_supplementary.R",   # one forest plot per pooled analysis (supplementary)
              "R/run_rob_sensitivity.R")    # risk-of-bias (OHAT tier) sensitivity analyses
 for (s in scripts) {
   message("\n==== ", s)

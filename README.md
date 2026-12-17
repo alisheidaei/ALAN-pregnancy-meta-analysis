@@ -18,6 +18,7 @@ Data and R code for a systematic review and meta-analysis of outdoor artificial 
 │   ├── run_meta.R                        # GDM and PTB random-effects meta-analyses + sensitivity analyses
 │   ├── run_maternal_composite.R          # exploratory pooled "any maternal complication" analysis
 │   ├── forest_by_outcome.R               # forest plots of all studies grouped by outcome
+│   ├── forest_supplementary.R            # one forest plot per pooled analysis (supplementary figures)
 │   └── run_rob_sensitivity.R             # sensitivity analyses by OHAT risk-of-bias tier
 ├── results/                              # all tables (.csv) and figures (.png/.pdf) produced by the code
 ├── run_all.R                             # runs every script in order
